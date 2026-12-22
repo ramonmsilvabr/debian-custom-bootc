@@ -1,4 +1,4 @@
-name: build
+name: unsealed base build
  
 on:
   push:
@@ -30,6 +30,7 @@ jobs:
           podman build \
             --pull=newer \
             --file builds/base/Containerfile \
+            --build-arg "BOOTC_BUILD_SELINUX=0" \
             --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
             --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
             --tag "${IMAGE}:unstable" \
